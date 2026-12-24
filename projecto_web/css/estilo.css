@@ -124,16 +124,11 @@ h3 {
 .marca {
   background: linear-gradient(transparent 62%, var(--lima) 62%);
 }
-.cena {
-  width: 100%;
-  height: auto;
-}
+
 .carro {
   animation: andar 1.6s ease-in-out infinite;
 }
-.faixa {
-  animation: faixa 1.2s linear infinite;
-}
+
 @keyframes andar {
   50% {
     transform: translateY(-4px);
