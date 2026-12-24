@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamba Driver | Aprende o código de estrada</title>
+<meta name="description" content="Aprende o código de estrada com lições curtas e práticas. Baixa a app Kamba Drive.">
+<script>
+  let tema; try { tema = localStorage.getItem('tema'); } catch (e) {}
+  document.documentElement.dataset.bsTheme = tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<link rel="icon" href="img/icone.png">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans@5/index.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/material-symbols@0.27/rounded.css" rel="stylesheet">
+<link href="css/estilo.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top topo">
+  <div class="container">
+    <a class="navbar-brand" href="#inicio"><img class="logo-claro" src="img/logo.png" alt="Kamba Driver" height="42"><img class="logo-escuro" src="img/logo-escuro.png" alt="Kamba Driver" height="42"></a>
+    <button type="button" class="tema ms-auto me-2 order-lg-last ms-lg-3 me-lg-0" id="tema" aria-label="Modo escuro" aria-pressed="false"><span class="material-symbols-rounded" id="temaIcone" aria-hidden="true">dark_mode</span></button>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+      <span class="material-symbols-rounded">menu</span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="#nossa-estrada">Na nossa estrada</a></li>
+        <li class="nav-item"><a class="nav-link" href="#licao">Mini-lição</a></li>
+        <li class="nav-item"><a class="nav-link" href="#percurso">Percurso</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sinais">Sinais</a></li>
+        <li class="nav-item"><a class="nav-link" href="#semaforo">Semáforo</a></li>
+      </ul>
+      <a class="btn-k btn-lima" href="#baixar"><span class="material-symbols-rounded">download</span>Baixar app</a>
+    </div>
+  </div>
+</nav>
+
+<header id="inicio" class="heroi">
+  <div class="container">
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-6">
+        <p class="selo"><span class="material-symbols-rounded">location_on</span>Feito a pensar nas estradas de Angola</p>
+        <h1>O teu <span class="marca">kamba</span> para aprender a conduzir com confiança.</h1>
+        <p class="lead">Lições curtas sobre o código de estrada, para fazeres no intervalo do serviço, na paragem ou em casa.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a class="btn-k btn-lima grande" href="#baixar"><span class="material-symbols-rounded">download</span>Baixar o aplicativo</a>
+          <a class="btn-k btn-contorno grande" href="#licao"><span class="material-symbols-rounded">play_arrow</span>Experimentar agora</a>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <svg class="cena" viewBox="0 0 520 420" role="img" aria-label="Ilustração de um táxi azul e branco numa estrada com palmeiras">
+          <circle class="ceu" cx="260" cy="205" r="190"/>
+          <circle cx="330" cy="150" r="78" fill="#f2a93b"/>
+          <circle cx="330" cy="150" r="56" fill="#e8652b"/>
+          <path d="M75 300 Q180 230 280 285 T455 275 V322 H75z" fill="#cff061"/>
+          <g fill="#7a3b22">
+            <path d="M402 305 C418 250 412 205 404 170 L438 170 C430 215 434 262 456 305z"/>
+            <path d="M408 180 L370 140 L378 135 L414 165 L405 112 L415 110 L424 162 L446 115 L455 120 L434 172 L478 148 L482 157 L436 186z"/>
+          </g>
+          <g fill="#145136"><circle cx="370" cy="134" r="17"/><circle cx="408" cy="106" r="21"/><circle cx="455" cy="112" r="18"/><circle cx="482" cy="148" r="15"/></g>
+          <g fill="#06673b">
+            <path d="M92 300 q8-90 2-150 h12 q10 70 4 150z" fill="#145136"/>
+            <path d="M100 152 q-50-22-72 16 q38-18 72-16z M100 152 q-30-50-72-40 q45 6 72 40z M100 152 q8-55 52-58 q-36 20-52 58z M100 152 q45-35 80-8 q-45-8-80 8z M100 152 q40 0 55 40 q-28-30-55-40z"/>
+          </g>
+          <path d="M30 320 H490 L470 372 H50z" fill="#145136"/>
+          <path d="M70 348 H450" stroke="#cff061" stroke-width="6" stroke-dasharray="34 24" class="faixa"/>
+          <g class="carro">
+            <path d="M150 190 q6-22 30-22 H340 q22 0 34 18 l34 54 q14 6 14 24 v42 q0 10-10 10 H150 q-10 0-10-10 V214z" fill="#2f86c8"/>
+            <path d="M150 190 q6-22 30-22 H340 q22 0 34 18 l18 28 H141z" fill="#fff" stroke="#145136" stroke-width="3"/>
+            <g fill="#145136"><rect x="160" y="182" width="56" height="40" rx="7"/><rect x="226" y="182" width="56" height="40" rx="7"/><rect x="292" y="182" width="50" height="40" rx="7"/><path d="M352 184 l30 40 h-30z"/></g>
+            <path d="M140 262 H422" stroke="#fff" stroke-width="10"/>
+            <rect x="404" y="278" width="18" height="12" rx="4" fill="#cff061"/>
+            <g fill="#1c1c1c"><circle cx="196" cy="316" r="30"/><circle cx="360" cy="316" r="30"/></g>
+            <g fill="#f7f6f2"><circle cx="196" cy="316" r="12"/><circle cx="360" cy="316" r="12"/></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="padrao" aria-hidden="true"></div>
+
+<section id="nossa-estrada" class="seccao">
+  <div class="container">
+    <div class="titulo">
+      <h2>Na nossa estrada</h2>
+      <p>Situações que encontras todos os dias, do musseque à Marginal.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4"><article class="vida">
+        <svg viewBox="0 0 320 220" role="img" aria-label="Kupapata numa mota, com capacete">
+          <rect width="320" height="220" fill="#f2a93b"/><circle cx="252" cy="58" r="30" fill="#f7f6f2"/>
+          <path d="M0 180H320V220H0z" fill="#145136"/><path d="M10 200H310" stroke="#cff061" stroke-width="5" stroke-dasharray="26 18"/>
+          <g fill="none" stroke="#1c1c1c" stroke-width="11"><circle cx="90" cy="160" r="27"/><circle cx="230" cy="160" r="27"/></g>
+          <path d="M90 160L125 125H190L230 160H150z" fill="#c8202f"/><path d="M230 160L203 100H185" fill="none" stroke="#1c1c1c" stroke-width="7" stroke-linecap="round"/>
+          <path d="M150 128L128 80L155 68L178 106L204 104" fill="none" stroke="#06673b" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M140 122L180 132L184 162" fill="none" stroke="#1c1c1c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="146" cy="47" r="18" fill="#6b3f2a"/><path d="M126 47a20 20 0 0 1 40-2z" fill="#cff061"/>
+        </svg>
+        <div><h3>Kupapata</h3><p>Capacete sempre, para quem conduz e para quem vai atrás.</p></div>
+      </article></div>
+      <div class="col-md-4"><article class="vida">
+        <svg viewBox="0 0 320 220" role="img" aria-label="Candongueiro parado junto à paragem">
+          <rect width="320" height="220" fill="#c8532f"/><circle cx="60" cy="55" r="28" fill="#f2c14e"/>
+          <path d="M0 180H320V220H0z" fill="#145136"/>
+          <path d="M55 90q4-18 24-18H215q18 0 28 16l26 40q10 5 10 18v26H45V108z" fill="#2f86c8"/>
+          <path d="M55 90q4-18 24-18H215q18 0 28 16l12 18H47z" fill="#fff"/>
+          <g fill="#145136"><rect x="62" y="82" width="42" height="32" rx="6"/><rect x="114" y="82" width="42" height="32" rx="6"/><rect x="166" y="82" width="42" height="32" rx="6"/><path d="M218 84l22 30h-22z"/></g>
+          <path d="M45 144H276" stroke="#fff" stroke-width="8"/>
+          <g fill="#1c1c1c"><circle cx="92" cy="174" r="21"/><circle cx="232" cy="174" r="21"/></g><g fill="#f7f6f2"><circle cx="92" cy="174" r="8"/><circle cx="232" cy="174" r="8"/></g>
+          <path d="M298 180V70" stroke="#f7f6f2" stroke-width="6"/><rect x="278" y="45" width="36" height="36" rx="6" fill="#cff061"/>
+        </svg>
+        <div><h3>Candongueiro</h3><p>Pára em local seguro para os passageiros subirem e descerem.</p></div>
+      </article></div>
+      <div class="col-md-4"><article class="vida">
+        <svg viewBox="0 0 320 220" role="img" aria-label="Mulher com pano colorido a atravessar na passadeira">
+          <rect width="320" height="220" fill="#06673b"/><circle cx="265" cy="55" r="30" fill="#f2a93b"/>
+          <path d="M0 150H320V220H0z" fill="#2b332e"/>
+          <g fill="#f7f6f2"><path d="M20 160h34L34 214H0z"/><path d="M84 160h34l-12 54H72z"/><path d="M150 160h34v54h-34z"/><path d="M216 160h34l12 54h-34z"/><path d="M280 160h34l26 54h-34z"/></g>
+          <path d="M146 182L150 165M178 182L170 165" stroke="#6b3f2a" stroke-width="9" stroke-linecap="round"/>
+          <path d="M141 112H181L192 170H132z" fill="#f2c14e"/><path d="M138 132l12 12 12-12 12 12 12-12M135 154l12 10 14-10 14 10 14-10" fill="none" stroke="#c8202f" stroke-width="5"/>
+          <path d="M142 112q2-34 19-34t20 34z" fill="#c8532f"/><path d="M147 92L128 122M175 92L194 122" stroke="#6b3f2a" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="161" cy="62" r="16" fill="#6b3f2a"/><path d="M144 59q0-22 19-22t17 20q-18-8-36 2z" fill="#cff061"/>
+        </svg>
+        <div><h3>Passadeira</h3><p>Abranda ao aproximar e deixa o peão atravessar.</p></div>
+      </article></div>
+    </div>
+  </div>
+</section>
+
+<section id="licao" class="seccao creme">
+  <div class="container">
+    <div class="titulo">
+      <h2>Faz a tua primeira mini-lição</h2>
+      <p>Cinco perguntas. No fim vês quantas acertaste.</p>
+    </div>
+    <div class="quiz mx-auto">
+      <div class="estrada" role="progressbar" aria-label="Progresso da lição" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progresso">
+        <div class="percorrido" id="percorrido"></div>
+      </div>
+      <p class="contador" id="contador"></p>
+      <h3 id="pergunta" tabindex="-1"></h3>
+      <div id="opcoes" class="d-grid gap-2"></div>
+      <div id="resposta" class="resposta" aria-live="polite"></div>
+      <button type="button" class="btn-k btn-verde w-100" id="seguinte" hidden>Continuar</button>
+    </div>
+  </div>
+</section>
+
+<section id="percurso" class="seccao">
+  <div class="container">
+    <div class="titulo">
+      <h2>O teu percurso de aprendizagem</h2>
+      <p>Do primeiro sinal até ao exame, uma paragem de cada vez. Toca numa paragem.</p>
+    </div>
+    <div class="paragens" role="group" aria-label="Etapas do percurso">
+      <button type="button" class="paragem activa" data-i="0">Sinais</button>
+      <button type="button" class="paragem" data-i="1">Prioridade</button>
+      <button type="button" class="paragem" data-i="2">Segurança</button>
+      <button type="button" class="paragem" data-i="3">Viatura</button>
+      <button type="button" class="paragem" data-i="4">Exame</button>
+    </div>
+    <div class="detalhe" aria-live="polite"><h3 id="etapaTitulo"></h3><p id="etapaTexto" class="mb-0"></p></div>
+  </div>
+</section>
+
+<section id="sinais" class="seccao verde">
+  <div class="container">
+    <div class="titulo">
+      <h2>Conheces estes sinais?</h2>
+      <p>Toca em cada cartão para descobrir o significado.</p>
+    </div>
+    <div class="row g-3 row-cols-2 row-cols-lg-4">
+      <div class="col"><button type="button" class="cartao" aria-pressed="false">
+        <span class="frente"><svg viewBox="0 0 100 100"><path d="M31 5H69L95 31V69L69 95H31L5 69V31Z" fill="#c8202f"/><text x="50" y="60" text-anchor="middle" font-size="27" font-weight="800" fill="#fff">STOP</text></svg><b>Toca para ver</b></span>
+        <span class="verso"><b>Paragem obrigatória</b>Pára completamente e cede passagem antes de avançar.</span></button></div>
+      <div class="col"><button type="button" class="cartao" aria-pressed="false">
+        <span class="frente"><svg viewBox="0 0 100 100"><path d="M5 12H95L50 92Z" fill="#fff" stroke="#c8202f" stroke-width="9" stroke-linejoin="round"/></svg><b>Toca para ver</b></span>
+        <span class="verso"><b>Cedência de passagem</b>Abranda e, se for preciso, pára para deixar passar.</span></button></div>
+      <div class="col"><button type="button" class="cartao" aria-pressed="false">
+        <span class="frente"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#c8202f"/><rect x="20" y="42" width="60" height="16" fill="#fff"/></svg><b>Toca para ver</b></span>
+        <span class="verso"><b>Sentido proibido</b>Não podes entrar na via por este lado.</span></button></div>
+      <div class="col"><button type="button" class="cartao" aria-pressed="false">
+        <span class="frente"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#1565c0"/><path d="M50 18L72 46H58V82H42V46H28Z" fill="#fff"/></svg><b>Toca para ver</b></span>
+        <span class="verso"><b>Sentido obrigatório</b>Segue em frente.</span></button></div>
+    </div>
+  </div>
+</section>
+
+<section id="semaforo" class="seccao">
+  <div class="container">
+    <div class="row align-items-center justify-content-center g-4 g-lg-5">
+      <div class="col-auto">
+        <div class="semaforo" role="group" aria-label="Semáforo interativo">
+          <button type="button" class="luz vermelho activa" data-cor="vermelho" aria-label="Luz vermelha"></button>
+          <button type="button" class="luz amarelo" data-cor="amarelo" aria-label="Luz amarela"></button>
+          <button type="button" class="luz verde-luz" data-cor="verde" aria-label="Luz verde"></button>
+        </div>
+      </div>
+      <div class="col-md-6" aria-live="polite">
+        <h2>O que fazes agora?</h2>
+        <p class="mb-3">Toca numa luz do semáforo.</p>
+        <h3 id="luzTitulo">Vermelho: pára</h3>
+        <p id="luzTexto">Fica antes da linha de paragem e espera pelo verde.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="padrao" aria-hidden="true"></div>
+
+<section id="baixar" class="seccao chamada">
+  <div class="container text-center">
+    <img src="img/icone.png" alt="" width="88" height="88" class="icone-app">
+    <h2>Leva o teu kamba no bolso</h2>
+    <p>Baixa o Kamba Driver e continua a aprender onde estiveres.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <button type="button" class="btn-k btn-lima grande" data-loja="android"><span class="material-symbols-rounded">android</span>Baixar para Android</button>
+      <button type="button" class="btn-k btn-claro grande" data-loja="ios"><span class="material-symbols-rounded">phone_iphone</span>Baixar para iPhone</button>
+    </div>
+    <p id="aviso" class="aviso" role="status"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="container d-flex flex-wrap justify-content-between gap-2">
+    <span>© 2026 Kamba Driver</span>
+    <span>Conteúdo educativo. Confirma sempre as regras no Código de Estrada em vigor.</span>
+  </div>
+</footer>
+
+<a class="btn-k btn-lima flutuante d-lg-none" href="#baixar" id="flutuante"><span class="material-symbols-rounded">download</span>Baixar app</a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
